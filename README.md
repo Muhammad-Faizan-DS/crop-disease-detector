@@ -100,9 +100,30 @@ crop-disease-detector/
 ├── app.py               # Gradio web interface (CNN → Prolog → formatted result)
 ├── cnn_classifier.py    # model loading + prediction
 ├── prolog_engine.py     # Python ↔ SWI-Prolog bridge (pyswip)
+├── evaluate_model.py    # model evaluation and sanity check script
 ├── prolog/knowledge_base.pl
 ├── models/crop_disease_model.h5
+├── tests/               # 18 unit tests (mocked, no GPU/Prolog needed)
 └── packages.txt         # system packages (swi-prolog) for hosted deployments
+```
+
+## Tests
+
+Run the test suite (no TensorFlow, SWI-Prolog, or GPU required — all external dependencies are mocked):
+
+```bash
+pip install pytest
+python -m pytest tests/ -v
+```
+
+## Model evaluation
+
+```bash
+# Sanity check (no test data needed)
+python evaluate_model.py
+
+# Evaluate on a test dataset (expects class-name subfolders)
+python evaluate_model.py --data path/to/test/
 ```
 
 ## 🔧 Troubleshooting
