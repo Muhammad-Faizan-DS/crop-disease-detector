@@ -9,28 +9,32 @@ class CropTheme(Base):
     def __init__(self):
         super().__init__(
             primary_hue=gr.themes.Color(
-                c50="#f0fdf4", c100="#dcfce7", c200="#bbf7d0",
-                c300="#86efac", c400="#4ade80", c500="#22c55e",
-                c600="#16a34a", c700="#15803d", c800="#166534",
-                c900="#14532d", c950="#052e16",
+                c50="#ecfdf5", c100="#d1fae5", c200="#a7f3d0",
+                c300="#6ee7b7", c400="#34d399", c500="#10b981",
+                c600="#059669", c700="#047857", c800="#065f46",
+                c900="#064e3b", c950="#022c22",
             ),
-            secondary_hue="stone",
-            neutral_hue="stone",
+            secondary_hue="slate",
+            neutral_hue="slate",
             font=[gr.themes.GoogleFont("Inter"), "system-ui", "sans-serif"],
             font_mono=[gr.themes.GoogleFont("JetBrains Mono"), "monospace"],
         )
         self.set(
-            body_background_fill="#fafaf9",
-            block_background_fill="white",
+            body_background_fill="#0F172A",
+            block_background_fill="#1E293B",
             block_border_width="1px",
-            block_border_color="#e7e5e4",
-            block_shadow="0 1px 3px rgba(0,0,0,0.04)",
-            block_title_text_color="#1c1917",
-            block_label_text_color="#44403c",
-            input_background_fill="#fafaf9",
-            button_primary_background_fill="#16a34a",
-            button_primary_background_fill_hover="#15803d",
+            block_border_color="#334155",
+            block_shadow="0 2px 8px rgba(0,0,0,0.3)",
+            block_title_text_color="#F1F5F9",
+            block_label_text_color="#94A3B8",
+            input_background_fill="#0F172A",
+            input_border_color="#334155",
+            button_primary_background_fill="#059669",
+            button_primary_background_fill_hover="#047857",
             button_primary_text_color="white",
+            body_text_color="#E2E8F0",
+            block_label_text_weight="500",
+            border_color_primary="#334155",
         )
 
 # Initialize our AI modules
@@ -138,9 +142,11 @@ def diagnose(image_path, crop_type, growth_stage, weather):
 
 custom_css = """
 .gradio-container { max-width: 960px !important; }
-.app-header { text-align: center; margin-bottom: 8px; }
-.app-header h1 { font-size: 1.75rem; font-weight: 700; color: #1c1917; margin: 0; }
-.app-header p { color: #78716c; font-size: 0.95rem; margin-top: 4px; }
+.app-header { text-align: center; margin-bottom: 12px; padding: 24px 0 8px; }
+.app-header h1 { font-size: 1.75rem; font-weight: 700; color: #F1F5F9; margin: 0; letter-spacing: -0.3px; }
+.app-header p { color: #94A3B8; font-size: 0.95rem; margin-top: 6px; }
+.app-header .accent { color: #34D399; }
+footer { display: none !important; }
 """
 
 with gr.Blocks(
@@ -151,7 +157,7 @@ with gr.Blocks(
     gr.HTML("""
     <div class="app-header">
         <h1>Smart Crop Disease Detector</h1>
-        <p>Upload a leaf photo, select farm conditions, and get a treatment plan — powered by CNN + Prolog.</p>
+        <p>Upload a leaf photo, select farm conditions, and get a treatment plan — powered by <span class="accent">CNN + Prolog</span>.</p>
     </div>
     """)
 
